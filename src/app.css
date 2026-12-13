@@ -1,0 +1,102 @@
+:root {
+  --bg: #e9e9e6;
+  --panel: #f7f7f5;
+  --panel-2: #efefec;
+  --pad: #ffffff;
+  --line: #d4d4cf;
+  --fg: #1d1d1b;
+  --muted: #77776f;
+  --accent: #ff5b14;
+  --led-off: #cfcfc9;
+  --ok: #2f9e5b;
+  --error: #d43c2c;
+  --grade-perfect: #2f9e5b;
+  --grade-good: #8bb83a;
+  --grade-ok: #e8a33a;
+  --grade-miss: #d43c2c;
+  --mono: ui-monospace, 'SF Mono', Menlo, monospace;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color: var(--fg);
+  background: var(--bg);
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #161615;
+    --panel: #1f1f1d;
+    --panel-2: #262624;
+    --pad: #2d2d2a;
+    --line: #3a3a36;
+    --fg: #ecece8;
+    --muted: #9a9a92;
+    --led-off: #3d3d39;
+    color-scheme: dark;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+}
+
+h2 {
+  margin: 0;
+  font-size: 15px;
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+  min-width: 0;
+}
+
+.hint {
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+button,
+select,
+input {
+  font: inherit;
+  font-size: 13px;
+  color: var(--fg);
+  background: var(--pad);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 10px;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+button.primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  padding: 8px 16px;
+}
+
+input[type='checkbox'] {
+  padding: 0;
+  vertical-align: middle;
+}

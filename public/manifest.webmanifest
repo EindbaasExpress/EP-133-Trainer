@@ -1,0 +1,18 @@
+{
+  "name": "EP-133 Trainer",
+  "short_name": "EP-133 Trainer",
+  "description": "Practise timing and chord progressions on a Teenage Engineering EP-133 K.O. II over Web MIDI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#161615",
+  "theme_color": "#161615",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any"
+    }
+  ]
+}

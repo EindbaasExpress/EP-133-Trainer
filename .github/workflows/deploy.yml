@@ -1,0 +1,52 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main  # Trigger on push to the main branch
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    # strategy:
+    #   matrix:
+    #     rust: [stable, nightly] # We will install both stable and nightly versions of Rust
+
+    steps:
+      # Checkout the repository
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      # Set up Node.js environment
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '27' # Use your desired node version
+
+      # Install dependencies and build the Svelte Vite project
+      - name: Install and Build Frontend
+        run: |
+          npm ci  # Clean install dependencies
+          npm run build  # Build the Svelte project
+        env: 
+          VITE_BASE_URL: '/EP-133-Trainer/'
+
+      - name: Upload Pages Artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: ./EP-133-Trainer/dist
+
+  deploy:
+    # Deploy job that runs after the build job is successful
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write  # Grant the job permission to write to GitHub Pages
+      id-token: write  # Required for deployment
+
+    steps:
+      # Deploy to GitHub Pages using actions/deploy-pages
+      - name: Deploy to GitHub Pages
+        uses: actions/deploy-pages@v4
