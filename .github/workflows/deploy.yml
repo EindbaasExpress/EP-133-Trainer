@@ -23,7 +23,7 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v3
         with:
-          node-version: '27' # Use your desired node version
+          node-version: '26' # Use your desired node version
 
       # Install dependencies and build the Svelte Vite project
       - name: Install and Build Frontend
