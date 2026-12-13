@@ -36,7 +36,7 @@ jobs:
       - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: ./EP-133-Trainer/dist
+          path: ./dist
 
   deploy:
     # Deploy job that runs after the build job is successful
